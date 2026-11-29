@@ -1,0 +1,39 @@
+{
+  "version": "3.3",
+  "title": "BVN 3.3",
+  "description": "死神vs火影 3.3 官方版本（包名 net.play5d.game.bvn）。大部分改版和人物作者使用的版本。",
+  "featured": [
+    { "class": "net.play5d.game.bvn.fighter.ctrler.FighterCtrler", "alias": "$fighter_ctrler", "note": "人物级控制：属性、招式定义、位移、判断对手" },
+    { "class": "net.play5d.game.bvn.fighter.ctrler.FighterMcCtrler", "alias": "$mc_ctrler", "note": "动作流程控制：纽带、移动、霸体、飞行道具" },
+    { "class": "net.play5d.game.bvn.fighter.ctrler.FighterEffectCtrl", "alias": "$effect_ctrler", "note": "画面和音效：闪光、震屏、残影、必杀演出" },
+    { "class": "net.play5d.game.bvn.fighter.ctrler.FighterAttackerCtrler", "alias": "$attacker_ctrler", "note": "攻击物（addAttacker 生成的元件）的控制器" },
+    { "class": "net.play5d.game.bvn.fighter.ctrler.AssisiterCtrler", "alias": "$assisterCtrler", "note": "辅助 SWF 的控制器" },
+    { "class": "net.play5d.game.bvn.fighter.models.HitVO", "note": "defineAction 的攻击参数" },
+    { "class": "net.play5d.game.bvn.data.HitType", "note": "hitType 打击类型常量" },
+    { "class": "net.play5d.game.bvn.fighter.FighterActionState", "note": "人物动作状态常量" },
+    { "class": "net.play5d.game.bvn.fighter.FighterAction", "note": "当前可用的纽带（getAction() 返回）" },
+    { "class": "net.play5d.game.bvn.fighter.FighterMain", "note": "人物主体对象" }
+  ],
+  "packages": {
+    "net.play5d.game.bvn": "游戏入口、全局配置",
+    "net.play5d.game.bvn.ctrl": "游戏流程控制：加载、逻辑、渲染、音效、特效",
+    "net.play5d.game.bvn.ctrl.game_ctrls": "对战模式控制",
+    "net.play5d.game.bvn.data": "数据类：人物、地图、配置、打击类型等",
+    "net.play5d.game.bvn.events": "游戏事件",
+    "net.play5d.game.bvn.fighter": "人物、飞行道具、攻击物、辅助",
+    "net.play5d.game.bvn.fighter.ctrler": "人物相关控制器（人物脚本里的 $xxx_ctrler 都在这里）",
+    "net.play5d.game.bvn.fighter.ctrler.ai": "AI 逻辑",
+    "net.play5d.game.bvn.fighter.events": "人物事件",
+    "net.play5d.game.bvn.fighter.models": "攻击判定数据（HitVO）",
+    "net.play5d.game.bvn.fighter.utils": "人物工具类",
+    "net.play5d.game.bvn.fighter.vos": "人物相关参数对象",
+    "net.play5d.game.bvn.input": "按键输入",
+    "net.play5d.game.bvn.interfaces": "接口与游戏对象基类",
+    "net.play5d.game.bvn.map": "地图",
+    "net.play5d.game.bvn.state": "游戏场景状态（标题、选人、对战等）",
+    "net.play5d.game.bvn.ui": "界面",
+    "net.play5d.game.bvn.utils": "工具类",
+    "net.play5d.game.bvn.views.effects": "特效显示对象",
+    "net.play5d.game.bvn.win": "PC 版平台相关"
+  }
+}

@@ -1,0 +1,28 @@
+:root {
+  --vp-c-brand-1: #d4561c;
+  --vp-c-brand-2: #e0662b;
+  --vp-c-brand-3: #e8794a;
+  --vp-c-brand-soft: rgba(224, 102, 43, 0.14);
+  --vp-font-family-base: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+}
+.dark {
+  --vp-c-brand-1: #f08049;
+  --vp-c-brand-2: #e8794a;
+  --vp-c-brand-3: #d4561c;
+}
+
+/* 类信息表：去掉表头，左列窄 */
+.as-meta table { margin: 12px 0 20px; font-size: 14px; }
+.as-meta thead { display: none; }
+.as-meta td:first-child { white-space: nowrap; color: var(--vp-c-text-2); width: 1%; }
+.as-meta td { border: none; padding: 4px 16px 4px 0; }
+.as-meta tr { background: transparent !important; border: none; }
+
+/* API 详情标题之间留出分隔 */
+.vp-doc h3[id] { margin-top: 40px; padding-top: 16px; border-top: 1px dashed var(--vp-c-divider); }
+.vp-doc h2 + h3[id] { border-top: none; }
+.vp-doc table td code, .vp-doc table td a code { white-space: nowrap; }
+.as-nodoc { color: var(--vp-c-text-3); font-style: italic; }
+
+/* 侧边栏里的长包名允许换行 */
+.VPSidebarItem .text { word-break: break-all; }
