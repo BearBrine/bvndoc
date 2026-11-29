@@ -35,6 +35,7 @@ const guideSidebar: DefaultTheme.SidebarItem[] = [
   {
     text: '参考',
     items: [
+      { text: '操作与术语对照', link: '/guide/operations' },
       { text: '常量速查', link: '/guide/constants' },
       { text: '常见示例', link: '/guide/examples' },
     ],

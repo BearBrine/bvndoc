@@ -806,24 +806,176 @@ parent.$mc_ctrler.endAct();
        * </listing>
        */
       public function endAct() : void {}
+      /**
+       * 【常用】发射飞行道具（子弹、波）.
+       * 
+       * <p>把人物元件里实例名为 mcName 的子元件变成独立的飞行道具。攻击定义先找 id 等于 mcName 的，找不到再去掉 atm 查找。如果这一帧还找不到元件，会在下一帧重试。</p>
+       * 
+       * <p>params 字段：</p>
+       * <ul>
+       * <li>x / y：速度，数字或 {start 初速度, add 加速度, max 最大速度, min 最小速度, hit 命中后的速度}。</li>
+       * <li>hold：持续时间（秒），-1 为不限。到时跳到 timeout 帧，没有该帧则移除。</li>
+       * <li>hits：可命中次数。</li>
+       * <li>hp：飞行道具的血量，默认 100。</li>
+       * </ul>
+       * 
+       * <p>飞行道具元件内可用的帧标签：loop_start、loop、hit、hit_over、timeout、remove。</p>
+       * 
+       * @param mcName 飞行道具元件的实例名，通常为 XXXatm。
+       * @param params 参数对象。
+       * 
+       * @see net.play5d.game.bvn.fighter.Bullet
+       * 
+       * @example
+       * <listing version="3.0">
+parent.$mc_ctrler.fire("zh1atm", {x:{start:15, hit:3}, y:0, hold:2, hits:1, hp:100});
+       * </listing>
+       */
       
       public function fire(mcName:String, params:Object = null) : void {}
+      /**
+       * 【常用】生成攻击物.
+       * 
+       * <p>攻击物有自己的时间轴和控制器，适合召唤物、地刺等。复杂的攻击物在元件内定义 setAttackerCtrler(ctrler) 接收 FighterAttackerCtrler。</p>
+       * 
+       * <p>params 字段：</p>
+       * <ul>
+       * <li>x / y：数字（位置偏移）或 {moveToTarget 是否出现在对手位置, followTarget 是否跟随对手, offset 偏移, range [最小, 最大] 范围}。</li>
+       * <li>applyG：是否受重力。</li>
+       * </ul>
+       * 
+       * @param mcName 攻击物元件的实例名。
+       * @param params 参数对象。
+       * 
+       * @see FighterAttackerCtrler
+       * 
+       * @example
+       * <listing version="3.0">
+parent.$mc_ctrler.addAttacker("dc_atm", {x:{moveToTarget:true}, applyG:false});
+       * </listing>
+       * 
+       * @example 攻击物元件内接收控制器
+       * <listing version="3.0">
+var $attacker_ctrler;
+function setAttackerCtrler(v) {
+    $attacker_ctrler = v;
+}
+       * </listing>
+       */
       
       public function addAttacker(mcName:String, params:Object = null) : void {}
+      /**
+       * 【常用】设置自身是否受重力.
+       * 
+       * @param v false 为不受重力（会停在空中）。
+       * 
+       * @example
+       * <listing version="3.0">
+parent.$mc_ctrler.isApplyG(false);
+       * </listing>
+       */
       
       public function isApplyG(v:Boolean) : void {}
+      /**
+       * 【常用】人物元件跳到帧标签并播放.
+       * 
+       * @param frame 帧标签。
+       * 
+       * @example
+       * <listing version="3.0">
+parent.$mc_ctrler.gotoAndPlay("砍1_HIT");
+       * </listing>
+       */
       
       public function gotoAndPlay(frame:String) : void {}
+      /**
+       * 人物元件跳到帧标签并停止.
+       * 
+       * @param frame 帧标签。
+       * 
+       * @example
+       * <listing version="3.0">
+parent.$mc_ctrler.gotoAndStop("帧名称");
+       * </listing>
+       */
       
       public function gotoAndStop(frame:String) : void {}
+      /**
+       * 让自身进入击飞状态.
+       * 
+       * @param x x 方向速度，按自身朝向。
+       * @param y y 方向速度，负数向上。
+       * 
+       * @example
+       * <listing version="3.0">
+parent.$mc_ctrler.hurtFly(-10, 0);
+       * </listing>
+       */
       
       public function hurtFly(x:Number, y:Number) : void {}
+      /**
+       * 把一个显示对象移到相对自身或对手的位置.
+       * 
+       * <p>x、y 为数字时表示相对自身的偏移；写成 {target: 偏移} 时相对对手。</p>
+       * 
+       * @param mmc 要移动的显示对象。
+       * @param x x 位置。
+       * @param y y 位置。
+       */
       
       public function moveMC(mmc:DisplayObject, x:Object = null, y:Object = null) : void {}
+      /**
+       * 【常用】如果对手正被指定攻击命中，跳到指定帧.
+       * 
+       * <p><b>注意：</b>第三个参数名叫 noIdle，但实际行为是：为 true 时，没命中就调用 idle()。</p>
+       * 
+       * @param hitid 攻击 id，不带 atm。
+       * @param frame 命中时跳转的帧标签。
+       * @param noIdle 为 true 时没命中就恢复站立。
+       * @param inCludeDefense 对手防住时是否也算命中。
+       * 
+       * @see FighterCtrler#justHit()
+       * 
+       * @example
+       * <listing version="3.0">
+parent.$mc_ctrler.justHitToPlay("bs1", "必杀_HIT");
+       * </listing>
+       */
       
       public function justHitToPlay(hitid:String, frame:String, noIdle:Boolean = false, inCludeDefense:Boolean = false) : void {}
+      /**
+       * 获取通过 addAttacker 生成的攻击物的控制器.
+       * 
+       * @param name 攻击物名称。
+       * 
+       * @return 攻击物控制器，找不到返回 null。
+       * 
+       * @example
+       * <listing version="3.0">
+var atk = parent.$mc_ctrler.getAttacker("attacker1");
+       * </listing>
+       */
       
       public function getAttacker(name:String) : FighterAttackerCtrler {}
+      /**
+       * 【常用】控制（吸附）对手的位置.
+       * 
+       * <p>params 字段：</p>
+       * <ul>
+       * <li>x / y：对手相对自身的位置。</li>
+       * <li>followmc：按人物元件里该实例名的子元件位置移动对手。</li>
+       * <li>speed：移动速度，数字或 {x, y}；0 或不设置时直接移动到位置。</li>
+       * </ul>
+       * 
+       * <p>传 null 结束控制。<b>注意：</b>当前没有吸附时传 null 会报错。endAct() 和 idle() 也会结束控制。</p>
+       * 
+       * @param params 参数对象，null 为结束。
+       * 
+       * @example
+       * <listing version="3.0">
+parent.$mc_ctrler.moveTarget({followmc:"move_mc", speed:5});
+       * </listing>
+       */
       
       public function moveTarget(params:Object = null) : void {}
       

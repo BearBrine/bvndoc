@@ -25,6 +25,6 @@
 
 - 3.3 反编译源码：类、方法签名、默认值都从这里来。
 - 旧版 asdoc 文档工程里已经写好的注释（主要是 `FighterMcCtrler`）。
-- 早期流传的 `api.doc` 说明文档。
+- 5DPLAY 官方早期 API 说明文档（`api.doc`，2018）：`$fighter_ctrler`、`$mc_ctrler`、`$effect_ctrler`、辅助和攻击物的说明和示例都参考了它，并按 3.3 源码核对、修正。
 
 源码里没有说明的方法会显示“暂无说明”。欢迎补充，写法见 [如何编写 API 注释](./contributing)。
