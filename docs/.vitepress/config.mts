@@ -7,8 +7,8 @@ const readJSON = (f: string, d: any) => (fs.existsSync(path.join(GEN, f)) ? JSON
 
 /** 已生成 API 的版本 */
 const apiVersions: string[] = readJSON('versions.json', [])
-/** 版本列表：已生成的版本 + 预留位置的版本 */
-const ALL_VERSIONS = ['3.3', '3.4', '3.5', '3.6', '3.7']
+/** 版本列表：只显示 api-src 里已有的版本。以后加入 api-src/3.x/ 后会自动出现在版本菜单里 */
+const ALL_VERSIONS = apiVersions
 const DEFAULT_VERSION = '3.3'
 
 const guideSidebar: DefaultTheme.SidebarItem[] = [
@@ -50,7 +50,7 @@ for (const v of apiVersions) sidebar[`/api/${v}/`] = readJSON(`sidebar-${v}.json
 sidebar['/api/'] = [
   {
     text: 'API 版本',
-    items: ALL_VERSIONS.map((v) => ({ text: `BVN ${v}${apiVersions.includes(v) ? '' : '（待补充）'}`, link: `/api/${v}/` })),
+    items: ALL_VERSIONS.map((v) => ({ text: `BVN ${v}`, link: `/api/${v}/` })),
   },
 ]
 
@@ -71,10 +71,10 @@ export default defineConfig({
       { text: '指南', link: '/guide/', activeMatch: '/guide/' },
       { text: 'API 参考', link: `/api/${DEFAULT_VERSION}/`, activeMatch: '/api/' },
       { text: '全部类与成员', link: `/api/${DEFAULT_VERSION}/all` },
-      {
-        text: `版本`,
-        items: ALL_VERSIONS.map((v) => ({ text: `BVN ${v}${apiVersions.includes(v) ? '' : '（待补充）'}`, link: `/api/${v}/` })),
-      },
+      // 只有一个版本时不显示版本菜单
+      ...(ALL_VERSIONS.length > 1
+        ? [{ text: '版本', items: ALL_VERSIONS.map((v) => ({ text: `BVN ${v}`, link: `/api/${v}/` })) }]
+        : []),
     ],
     sidebar,
     outline: { level: [2, 3], label: '本页目录' },
