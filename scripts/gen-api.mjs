@@ -52,6 +52,8 @@ function docToMd(text, ctx) {
       return `\n\n\`\`\`as3\n${code}\n\`\`\`\n\n`
     }
     let t = part.split('\n').map((l) => l.trim()).join('\n')
+    // asdoc 习惯用英文句点结束首句，中文后面换成句号读起来更顺
+    t = t.replace(/([㐀-鿿）」”])\.(?=\s|$|<)/g, '$1。')
     t = escapeText(t)
     t = linkify(t, ctx)
     // asdoc 里 <p> 自成段落；Markdown 中保证块级 HTML 前后有空行
@@ -212,8 +214,8 @@ function genVersion(ver) {
       const inner = vm ? vm[1] : t
       const tc = resolveIn(c, inner)
       const label = escapeText(t)
-      if (!tc) return `<code>${label}</code>`
-      return vm ? `<code>Vector.&lt;<a href="${href(tc)}">${inner}</a>&gt;</code>` : `<a href="${href(tc)}"><code>${label}</code></a>`
+      if (!tc) return `<span class="as-type">${label}</span>`
+      return vm ? `<span class="as-type">Vector.&lt;<a href="${href(tc)}">${inner}</a>&gt;</span>` : `<span class="as-type"><a href="${href(tc)}">${label}</a></span>`
     }
     const seeLink = (s) => {
       const m = s.match(/^(\S+)(?:\s+([\s\S]+))?$/)
@@ -282,11 +284,12 @@ function genVersion(ver) {
 
     const searchMembers = []
     // 汇总表
+    // 两列：签名（名称、参数、类型合在一起）| 简介
     const sumRow = (name, anchor, typeOrSig, doc, extra = '') =>
-      `| <a href="#${anchor}">${name}</a>${extra} | ${typeOrSig} | ${firstSentence(docToMd(stripCommon(doc?.description), ctx))} |`
+      `| <a class="as-name" href="#${anchor}">${name}</a>${typeOrSig ? '<span class="as-colon">:</span>' + typeOrSig : ''}${extra} | ${firstSentence(docToMd(stripCommon(doc?.description), ctx)) || '<span class="as-empty">—</span>'} |`
     const commonMark = (doc) => (isCommon(doc) ? ' <Badge type="tip" text="常用" />' : '')
     const propType = (p) => typeLink(p.type)
-    const sigOf = (m) => `${m.name}(${m.params.map((p) => (p.rest ? '...' + p.name : p.name)).join(', ')})`
+    const sigOf = (m) => `${m.name}<span class="as-params">(${m.params.map((p) => (p.rest ? '...' + p.name : p.name)).join(', ')})</span>`
 
     const allProps = [...c.props].sort((a, b) => a.name.localeCompare(b.name))
     const allMethods = [...c.methods].sort((a, b) => a.name.localeCompare(b.name))
@@ -295,24 +298,27 @@ function genVersion(ver) {
     if (allProps.length) {
       L.push('## 属性')
       L.push('')
-      L.push('| 属性 | 类型 | 说明 |\n|---|---|---|')
+      L.push('<div class="as-summary">\n')
+      L.push('| 属性 | 说明 |\n|---|---|')
       for (const p of allProps) L.push(sumRow(p.name, anc(c, p.name, p), propType(p), p.doc, (p.static ? ' <Badge text="static" />' : '') + commonMark(p.doc)))
-      L.push('')
+      L.push('', '</div>', '')
     }
     if (allMethods.length || c.ctor) {
       L.push('## 方法')
       L.push('')
-      L.push('| 方法 | 返回 | 说明 |\n|---|---|---|')
-      if (c.ctor) L.push(sumRow(escapeText(sigOf(c.ctor)), 'constructor', '', c.ctor.doc, ' <Badge type="info" text="构造" />'))
-      for (const m of allMethods) L.push(sumRow(escapeText(sigOf(m)), anc(c, m.name, m), typeLink(m.returns), m.doc, (m.static ? ' <Badge text="static" />' : '') + commonMark(m.doc)))
-      L.push('')
+      L.push('<div class="as-summary">\n')
+      L.push('| 方法 | 说明 |\n|---|---|')
+      if (c.ctor) L.push(sumRow(sigOf(c.ctor), 'constructor', '', c.ctor.doc, ' <Badge type="info" text="构造" />'))
+      for (const m of allMethods) L.push(sumRow(sigOf(m), anc(c, m.name, m), typeLink(m.returns), m.doc, (m.static ? ' <Badge text="static" />' : '') + commonMark(m.doc)))
+      L.push('', '</div>', '')
     }
     if (allConsts.length) {
       L.push('## 常量')
       L.push('')
-      L.push('| 常量 | 类型 | 值 | 说明 |\n|---|---|---|---|')
-      for (const k of allConsts) L.push(`| <a href="#${anc(c, k.name, k)}">${k.name}</a> | ${typeLink(k.type)} | ${k.value ? '<code>' + escapeText(k.value) + '</code>' : ''} | ${firstSentence(docToMd(stripCommon(k.doc?.description), ctx))} |`)
-      L.push('')
+      L.push('<div class="as-summary">\n')
+      L.push('| 常量 | 说明 |\n|---|---|')
+      for (const k of allConsts) L.push(sumRow(k.name, anc(c, k.name, k), typeLink(k.type) + (k.value ? `<span class="as-value"> = ${escapeText(k.value)}</span>` : ''), k.doc, k.static ? '' : ''))
+      L.push('', '</div>', '')
     }
     // 继承的成员
     const inherited = []
@@ -333,10 +339,13 @@ function genVersion(ver) {
     if (inherited.length) {
       L.push('## 继承的成员')
       L.push('')
+      L.push('<div class="as-inherited">')
+      L.push('')
       for (const g of inherited) {
         L.push(`**来自 <a href="${href(g.cls)}">${g.cls.name}</a>：** ` + g.names.map((x) => `<a href="${href(g.cls)}#${anc(g.cls, x.n)}">${escapeText(x.label)}</a>`).join('、'))
         L.push('')
       }
+      L.push('</div>', '')
     }
 
     const detail = (m, kind) => {
@@ -346,6 +355,7 @@ function genVersion(ver) {
       const badges = (m.static ? ' <Badge text="static" />' : '') + commonMark(doc) + sinceBadge(doc) + deprecatedBadge(doc) +
         (kind === 'prop' && m.read && !m.write ? ' <Badge type="info" text="只读" />' : '') +
         (kind === 'prop' && !m.read && m.write ? ' <Badge type="info" text="只写" />' : '')
+      L.push('<div class="as-member">', '')
       L.push(`### ${title}${badges} {#${anchor}}`)
       L.push('')
       let sig
@@ -368,22 +378,23 @@ function genVersion(ver) {
       if (d) { L.push(d); L.push('') }
       if (kind === 'method' || kind === 'ctor') {
         if (m.params.length) {
-          L.push('**参数**')
+          L.push('<p class="as-label">参数</p>')
           L.push('')
+          L.push('<div class="as-summary as-params-table">\n')
           L.push('| 参数 | 类型 | 默认值 | 说明 |\n|---|---|---|---|')
           m.params.forEach((p, i) => {
             const pd = doc?.params.find((x) => x.name === p.name) || (doc?.params[i] && !doc.params[i].name ? doc.params[i] : null)
             let text = pd?.text || ''
             // 允许写成 "@param v 类型名 说明"，去掉重复的类型名
             text = text.replace(new RegExp('^' + p.type.replace(/[.*+?^${}()|[\]\\<>]/g, '\\$&') + '\\s+'), '')
-            L.push(`| <code>${p.rest ? '...' : ''}${p.name}</code> | ${typeLink(p.type)} | ${p.default !== undefined ? '<code>' + escapeText(p.default) + '</code>' : ''} | ${docToMd(text, ctx).replace(/\n+/g, ' ').replace(/\|/g, '\\|')} |`)
+            L.push(`| <span class="as-name">${p.rest ? '...' : ''}${p.name}</span> | ${typeLink(p.type)} | ${p.default !== undefined ? '<code>' + escapeText(p.default) + '</code>' : ''} | ${docToMd(text, ctx).replace(/\n+/g, ' ').replace(/\|/g, '\\|')} |`)
           })
-          L.push('')
+          L.push('', '</div>', '')
         }
         if (kind === 'method' && m.returns !== 'void') {
           let r = doc?.returns || ''
           r = r.replace(new RegExp('^' + m.returns.replace(/[.*+?^${}()|[\]\\<>]/g, '\\$&') + '\\s+'), '')
-          L.push(`**返回** ${typeLink(m.returns)}${r ? ' — ' + docToMd(r, ctx).replace(/\n+/g, ' ') : ''}`)
+          L.push(`<p class="as-label">返回</p>\n\n${typeLink(m.returns)}${r ? ' — ' + docToMd(r, ctx).replace(/\n+/g, ' ') : ''}`)
           L.push('')
         }
       }
@@ -391,12 +402,13 @@ function genVersion(ver) {
       for (const note of doc?.tags.throws || []) { L.push(`**抛出** ${escapeText(note)}`); L.push('') }
       if (doc?.tags.deprecated) { L.push(`::: danger 已废弃\n${docToMd(doc.tags.deprecated[0], ctx) || '不再推荐使用。'}\n:::`); L.push('') }
       if (doc?.examples.length) {
-        L.push('**示例**')
+        L.push('<p class="as-label">示例</p>')
         L.push('')
         for (const e of doc.examples) { L.push(docToMd(e, ctx)); L.push('') }
       }
-      if (doc?.see.length) { L.push(`**另请参阅：** ${doc.see.map(seeLink).join('、')}`); L.push('') }
+      if (doc?.see.length) { L.push(`<p class="as-label">另请参阅</p>\n\n${doc.see.map(seeLink).join('、')}`); L.push('') }
       if (!doc) { L.push('<p class="as-nodoc">暂无说明。</p>'); L.push('') }
+      L.push('</div>', '')
       searchMembers.push({ n: m.name, k: kind, a: anchor, s: firstSentence(docToMd(stripCommon(doc?.description), null)).replace(/<[^>]+>/g, ''), c: isCommon(doc) ? 1 : 0, st: m.static ? 1 : 0 })
     }
 
