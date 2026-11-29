@@ -175,6 +175,10 @@
   width: 46%;
   line-height: 1.7;
 }
+/* 表头永远不换行，避免内容很短时表头被挤成竖排 */
+.vp-doc th {
+  white-space: nowrap;
+}
 .as-params-table td:first-child {
   width: 1%;
   white-space: nowrap;
