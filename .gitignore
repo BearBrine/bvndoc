@@ -5,3 +5,4 @@ docs/.vitepress/generated/
 docs/public/api-index-*.json
 docs/api/3.3/
 references/
+/.vitepress/
