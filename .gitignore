@@ -6,3 +6,7 @@ docs/public/api-index-*.json
 docs/api/3.3/
 references/
 /.vitepress/
+
+# 本地备份包
+*.zip
+*.7z
