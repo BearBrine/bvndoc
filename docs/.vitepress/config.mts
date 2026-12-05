@@ -55,7 +55,11 @@ sidebar['/api/'] = [
   },
 ]
 
+/** 部署路径：GitHub Pages 项目站点是 /仓库名/，自己的域名是 /。在根目录 site.config.json 里改 */
+const SITE = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../site.config.json'), 'utf8'))
+
 export default defineConfig({
+  base: SITE.base || '/',
   lang: 'zh-CN',
   title: 'BVN API 文档',
   description: '死神vs火影 人物制作 AS3 API 文档',

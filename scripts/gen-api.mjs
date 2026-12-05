@@ -13,6 +13,13 @@ const GEN = path.join(DOCS, '.vitepress', 'generated')
 
 const HIDE_TAGS = ['private', 'internal', 'hidden']
 
+// 站点部署路径（例如 GitHub Pages 的 /仓库名/），在 site.config.json 里设置。
+// VitePress 会自动给 Markdown 链接加前缀，但不会处理生成的 <a href>，所以这里自己加。
+const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'))
+const BASE = SITE.base || '/'
+const withSiteBase = (md) => (BASE === '/' ? md : md.replace(/href="\//g, `href="${BASE}`))
+const writePage = (file, md) => fs.writeFileSync(file, withSiteBase(md))
+
 function walk(d, out = []) {
   for (const f of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, f.name)
@@ -431,7 +438,7 @@ function genVersion(ver) {
 
     const file = path.join(outDir, pkgSlug(c.package), c.name + '.md')
     fs.mkdirSync(path.dirname(file), { recursive: true })
-    fs.writeFileSync(file, L.join('\n'))
+    writePage(file, L.join('\n'))
     searchIndex.push({
       n: c.name, p: c.package, k: c.kind, h: href(c), f: f ? 1 : 0, al: f?.alias || '',
       s: f?.note || firstSentence(desc).replace(/<[^>]+>/g, ''), m: searchMembers,
@@ -448,7 +455,7 @@ function genVersion(ver) {
       L.push(`| <a href="${href(c)}">${c.name}</a>${c.kind === 'interface' ? ' <Badge type="info" text="接口" />' : ''}${f ? ' <Badge type="tip" text="常用" />' : ''} | ${f?.note || firstSentence(c.doc ? docToMd(stripCommon(c.doc.description), null) : '')} |`)
     }
     fs.mkdirSync(path.join(outDir, pkgSlug(p)), { recursive: true })
-    fs.writeFileSync(path.join(outDir, pkgSlug(p), 'index.md'), L.join('\n'))
+    writePage(path.join(outDir, pkgSlug(p), 'index.md'), L.join('\n'))
   }
 
   // 版本首页
@@ -469,7 +476,7 @@ function genVersion(ver) {
     L.push('## 全部包', '')
     L.push('| 包 | 类数 | 说明 |\n|---|---|---|')
     for (const p of pkgList) L.push(`| <a href="${base}${pkgSlug(p)}/">${pkgName(p)}</a> | ${packages.get(p).length} | ${meta.packages?.[p] || ''} |`)
-    fs.writeFileSync(path.join(outDir, 'index.md'), L.join('\n'))
+    writePage(path.join(outDir, 'index.md'), L.join('\n'))
   }
   // 全部类与成员（交互页面）
   fs.writeFileSync(path.join(outDir, 'all.md'), ['---', 'title: 全部类与成员', 'aside: false', 'search: false', '---', '', '# 全部类与成员', '', `<ApiIndex version="${ver}" />`].join('\n'))
