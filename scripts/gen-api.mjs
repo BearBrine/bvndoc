@@ -408,7 +408,9 @@ function genVersion(ver) {
           L.push('')
         }
       }
-      if (doc?.tags.default) { L.push(`**默认值** <code>${escapeText(doc.tags.default[0])}</code>`); L.push('') }
+      if (doc?.tags.default) { L.push(`<p class="as-label">默认值</p>
+
+<code>${escapeText(doc.tags.default[0])}</code>`); L.push('') }
       for (const note of doc?.tags.throws || []) { L.push(`**抛出** ${escapeText(note)}`); L.push('') }
       if (doc?.tags.deprecated) { L.push(`::: danger 已废弃\n${docToMd(doc.tags.deprecated[0], ctx) || '不再推荐使用。'}\n:::`); L.push('') }
       if (doc?.examples.length) {
