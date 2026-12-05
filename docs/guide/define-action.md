@@ -56,3 +56,5 @@ $fighter_ctrler.defineAction("bs", {power:230, hitType:5, hitx:10, hity:-5, hurt
 // 摔
 $fighter_ctrler.defineAction("sh1", {power:60, hitType:11, hitx:0, hity:0, hurtTime:1000, hurtType:0, isBreakDef:true});
 ```
+
+定义之后还可以在战斗中修改这些数据，见 [动态调整攻击数据](./dynamic-hitvo)。

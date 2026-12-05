@@ -18,6 +18,18 @@ package net.play5d.game.bvn.fighter.ctrler
    {
       
       
+      /**
+       * 攻击数据仓库，保存所有 defineAction 定义过的 HitVO.
+       *
+       * <p>defineAction(id, obj) 等同于 hitModel.addHitVO(id, obj)。用 hitModel.getHitVO(id) 可以取出 HitVO 并修改属性。</p>
+       *
+       * @see net.play5d.game.bvn.fighter.models.FighterHitModel
+       *
+       * @example
+       * <listing version="3.0">
+       * parent.$fighter_ctrler.hitModel.getHitVO("zh1").power = 200;
+       * </listing>
+       */
       public var hitModel:FighterHitModel;
       
       public function FighterCtrler() {}

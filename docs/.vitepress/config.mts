@@ -27,6 +27,7 @@ const guideSidebar: DefaultTheme.SidebarItem[] = [
       { text: '帧标签', link: '/guide/frame-labels' },
       { text: '纽带（出招窗口）', link: '/guide/actions' },
       { text: '攻击定义 defineAction', link: '/guide/define-action' },
+      { text: '动态调整攻击数据', link: '/guide/dynamic-hitvo' },
       { text: '飞行道具 fire', link: '/guide/bullet' },
       { text: '攻击物 addAttacker', link: '/guide/attacker' },
       { text: '辅助', link: '/guide/assister' },

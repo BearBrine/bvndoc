@@ -16,6 +16,11 @@ package net.play5d.game.bvn.fighter.ctrler
    {
       
       
+      /**
+       * 辅助的攻击数据仓库，保存辅助 defineAction 定义过的 HitVO，用法同人物的 $fighter_ctrler.hitModel.
+       * 
+       * @see net.play5d.game.bvn.fighter.models.FighterHitModel
+       */
       public var hitModel:FighterHitModel;
       
       public function AssisiterCtrler() {}

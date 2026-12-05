@@ -17,6 +17,11 @@ package net.play5d.game.bvn.fighter.models
     *
     * <p><b>注意：</b>3.3 的 HitVO 没有 isReal、isApplyG 等字段，部分其他版本的写法在 3.3 里不会生效。</p>
     *
+    * <p>定义好的 HitVO 保存在 <code>$fighter_ctrler.hitModel</code> 里，可以随时用
+    * <code>hitModel.getHitVO(id)</code> 取出来修改属性，做出伤害成长、随机伤害、按血量变化等效果，
+    * 详见指南“动态调整攻击数据”。</p>
+    *
+    * @see FighterHitModel
     * @see net.play5d.game.bvn.fighter.ctrler.FighterCtrler#defineAction()
     * @see net.play5d.game.bvn.data.HitType
     *
@@ -34,6 +39,11 @@ package net.play5d.game.bvn.fighter.models
     * 摔（投技）
     * <listing version="3.0">
     * $fighter_ctrler.defineAction("sh1", {power:60, hitType:11, hitx:0, hity:0, hurtTime:1000, hurtType:0, isBreakDef:true});
+    * </listing>
+    *
+    * 在招1的出招帧上动态修改：每放一次伤害增加 50
+    * <listing version="3.0">
+    * parent.$fighter_ctrler.hitModel.getHitVO("zh1").power += 50;
     * </listing>
     */
    public class HitVO
@@ -54,6 +64,16 @@ package net.play5d.game.bvn.fighter.models
        * 发出这次攻击的对象（人物、飞行道具、攻击物或辅助）.
        *
        * <p>由引擎设置。hitx 的方向就是按 owner 的朝向翻转的。</p>
+       *
+       * <p>通过 defineAction 定义的 HitVO，owner 就是人物主体（FighterMain）。3.3 里人物主体的大部分访问途径都是私有的，
+       * 所以可以借这个属性取得人物主体：定义一个不使用的攻击，再读它的 owner。</p>
+       *
+       * @example 取得人物主体
+       * <listing version="3.0">
+       * // 在主时间轴定义一个不会实际使用的攻击
+       * defineAction("__self__", null);
+       * var $self_main = $fighter_ctrler.hitModel.getHitVO("__self__").owner;
+       * </listing>
        */
       public var owner:IGameSprite;
 

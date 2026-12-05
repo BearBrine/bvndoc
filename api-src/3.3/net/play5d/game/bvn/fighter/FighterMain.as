@@ -15,6 +15,25 @@ package net.play5d.game.bvn.fighter
    import net.play5d.game.bvn.interfaces.IFighterActionCtrl;
    import net.play5d.game.bvn.interfaces.IGameSprite;
    
+   /**
+    * 人物主体对象.
+    * 
+    * <p>保存人物的血量、气、能量、速度、霸体等状态，是做高级效果的基础。人物脚本里的 $fighter_ctrler、$mc_ctrler 都是围绕它工作的。</p>
+    * 
+    * <p>3.3 里人物主体的大部分访问途径都是私有的。最简洁的获取方式是借 HitVO 的 owner：</p>
+    * 
+    * @see net.play5d.game.bvn.fighter.models.HitVO#owner
+    * 
+    * @example 取得人物主体
+    * <listing version="3.0">
+    * // 主时间轴：定义一个不会实际使用的攻击
+    * defineAction("__self__", null);
+    * var $self_main = $fighter_ctrler.hitModel.getHitVO("__self__").owner;
+    * 
+    * // 之后就可以访问人物主体的属性，例如
+    * trace($self_main.qi, $self_main.energy);
+    * </listing>
+    */
    public class FighterMain extends BaseGameSprite
    {
       

@@ -9,6 +9,7 @@
     { "class": "net.play5d.game.bvn.fighter.ctrler.FighterAttackerCtrler", "alias": "$attacker_ctrler", "note": "攻击物（addAttacker 生成的元件）的控制器" },
     { "class": "net.play5d.game.bvn.fighter.ctrler.AssisiterCtrler", "alias": "$assisterCtrler", "note": "辅助 SWF 的控制器" },
     { "class": "net.play5d.game.bvn.fighter.models.HitVO", "note": "defineAction 的攻击参数" },
+    { "class": "net.play5d.game.bvn.fighter.models.FighterHitModel", "alias": "$fighter_ctrler.hitModel", "note": "攻击数据仓库，可以取出 HitVO 动态修改" },
     { "class": "net.play5d.game.bvn.data.HitType", "note": "hitType 打击类型常量" },
     { "class": "net.play5d.game.bvn.fighter.FighterActionState", "note": "人物动作状态常量" },
     { "class": "net.play5d.game.bvn.fighter.FighterAction", "note": "当前可用的纽带（getAction() 返回）" },
