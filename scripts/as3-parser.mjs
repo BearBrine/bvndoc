@@ -153,8 +153,11 @@ export function parseDoc(raw) {
         continue
       }
     }
-    if (/<listing/i.test(line)) inListing = true
-    if (/<\/listing>/i.test(line)) inListing = false
+    if (/^\s*```/.test(line)) inListing = !inListing // Markdown 代码块，和 <listing> 一样处理
+    else {
+      if (/<listing/i.test(line)) inListing = true
+      if (/<\/listing>/i.test(line)) inListing = false
+    }
     cur.text.push(line)
   }
   blocks.push(cur)

@@ -40,7 +40,7 @@ package net.play5d.game.bvn.fighter.ctrler
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.endAct();
+       * $attacker_ctrler.endAct();
        * </listing>
        */
       
@@ -52,7 +52,7 @@ $attacker_ctrler.endAct();
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.stopFollowTarget();
+       * $attacker_ctrler.stopFollowTarget();
        * </listing>
        */
       
@@ -65,7 +65,7 @@ $attacker_ctrler.stopFollowTarget();
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.moveToTarget(0, 0);
+       * $attacker_ctrler.moveToTarget(0, 0);
        * </listing>
        */
       
@@ -78,7 +78,7 @@ $attacker_ctrler.moveToTarget(0, 0);
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.move(10, 0);
+       * $attacker_ctrler.move(10, 0);
        * </listing>
        */
       
@@ -91,7 +91,7 @@ $attacker_ctrler.move(10, 0);
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.damping(1, 0);
+       * $attacker_ctrler.damping(1, 0);
        * </listing>
        */
       
@@ -108,7 +108,7 @@ $attacker_ctrler.damping(1, 0);
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.gotoAndPlay("帧名称");
+       * $attacker_ctrler.gotoAndPlay("帧名称");
        * </listing>
        */
       
@@ -127,7 +127,7 @@ $attacker_ctrler.gotoAndPlay("帧名称");
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.setTouchFloor("落地");
+       * $attacker_ctrler.setTouchFloor("落地");
        * </listing>
        */
       
@@ -141,7 +141,7 @@ $attacker_ctrler.setTouchFloor("落地");
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.justHit("k1");
+       * $attacker_ctrler.justHit("k1");
        * </listing>
        */
       
@@ -154,7 +154,7 @@ $attacker_ctrler.justHit("k1");
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.setHitTarget("chk_mc", "帧名称");
+       * $attacker_ctrler.setHitTarget("chk_mc", "帧名称");
        * </listing>
        */
       
@@ -166,7 +166,7 @@ $attacker_ctrler.setHitTarget("chk_mc", "帧名称");
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.setCrossMap(false);
+       * $attacker_ctrler.setCrossMap(false);
        * </listing>
        */
       
@@ -176,7 +176,7 @@ $attacker_ctrler.setCrossMap(false);
        * 
        * @example
        * <listing version="3.0">
-$attacker_ctrler.removeSelf();
+       * $attacker_ctrler.removeSelf();
        * </listing>
        */
       

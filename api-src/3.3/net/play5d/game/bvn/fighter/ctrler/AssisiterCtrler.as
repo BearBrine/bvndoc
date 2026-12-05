@@ -48,7 +48,7 @@ package net.play5d.game.bvn.fighter.ctrler
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.setApplyG(false);
+       * $assisterCtrler.setApplyG(false);
        * </listing>
        */
       
@@ -60,7 +60,7 @@ $assisterCtrler.setApplyG(false);
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.finish(true);
+       * $assisterCtrler.finish(true);
        * </listing>
        */
       
@@ -73,7 +73,7 @@ $assisterCtrler.finish(true);
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.defineAction("atm1", {power:30, hitType:1, hitx:2, hity:6, hurtTime:300, hurtType:0, isBreakDef:false});
+       * $assisterCtrler.defineAction("atm1", {power:30, hitType:1, hitx:2, hity:6, hurtTime:300, hurtType:0, isBreakDef:false});
        * </listing>
        */
       
@@ -98,7 +98,7 @@ $assisterCtrler.defineAction("atm1", {power:30, hitType:1, hitx:2, hity:6, hurtT
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.endAct();
+       * $assisterCtrler.endAct();
        * </listing>
        */
       
@@ -114,7 +114,7 @@ $assisterCtrler.endAct();
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.moveToTarget(0, 0, true);
+       * $assisterCtrler.moveToTarget(0, 0, true);
        * </listing>
        */
       
@@ -124,7 +124,7 @@ $assisterCtrler.moveToTarget(0, 0, true);
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.setDirectToTarget();
+       * $assisterCtrler.setDirectToTarget();
        * </listing>
        */
       
@@ -137,7 +137,7 @@ $assisterCtrler.setDirectToTarget();
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.move(1, 0);
+       * $assisterCtrler.move(1, 0);
        * </listing>
        */
       
@@ -150,7 +150,7 @@ $assisterCtrler.move(1, 0);
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.damping(1, 0);
+       * $assisterCtrler.damping(1, 0);
        * </listing>
        */
       
@@ -167,7 +167,7 @@ $assisterCtrler.damping(1, 0);
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.gotoAndPlay("帧名称");
+       * $assisterCtrler.gotoAndPlay("帧名称");
        * </listing>
        */
       
@@ -186,7 +186,7 @@ $assisterCtrler.gotoAndPlay("帧名称");
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.setTouchFloor("落地");
+       * $assisterCtrler.setTouchFloor("落地");
        * </listing>
        */
       
@@ -202,7 +202,7 @@ $assisterCtrler.setTouchFloor("落地");
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.justHit("atm1", "hit", false);
+       * $assisterCtrler.justHit("atm1", "hit", false);
        * </listing>
        */
       
@@ -215,7 +215,7 @@ $assisterCtrler.justHit("atm1", "hit", false);
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.setHitTarget("chk_mc", "砍技12");
+       * $assisterCtrler.setHitTarget("chk_mc", "砍技12");
        * </listing>
        */
       
@@ -235,7 +235,7 @@ $assisterCtrler.setHitTarget("chk_mc", "砍技12");
        * 
        * @example
        * <listing version="3.0">
-$assisterCtrler.fire("zh1atm", {x:{start:15, hit:3}, y:0, hold:2, hits:1});
+       * $assisterCtrler.fire("zh1atm", {x:{start:15, hit:3}, y:0, hold:2, hits:1});
        * </listing>
        */
       

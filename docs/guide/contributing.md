@@ -31,7 +31,7 @@ npm run build        # 生成静态网站到 docs/.vitepress/dist
  *
  * @example 开启金霸
  * <listing version="3.0">
-parent.$mc_ctrler.setSteelBody(true, true);
+ * parent.$mc_ctrler.setSteelBody(true, true);
  * </listing>
  */
 public function setSteelBody(v:Boolean, isSuper:Boolean = false) : void {}
@@ -41,6 +41,41 @@ public function setSteelBody(v:Boolean, isSuper:Boolean = false) : void {}
 - 开头写 `【常用】` 会在页面上显示“常用”标记，并能在“全部类与成员”里用“只看常用”筛出来。
 - 正文可以用 `<p>`、`<b>`、`<code>`、`<ul><li>` 等 HTML 标签。
 - 正文里出现的类名（如 `FighterMain`、`FighterMain.idle()`）会自动变成链接。
+
+## 代码示例的写法
+
+代码行可以和注释其他行一样带 ` * ` 前缀，星号后面的缩进会原样保留。一个 `@example` 里可以放多段代码，每段前面写一行标题：
+
+```as3
+/**
+ * @example
+ * 单独移除普攻（J）纽带
+ * <listing version="3.0">
+ * parent.$mc_ctrler.getAction().attack = null;
+ * </listing>
+ *
+ * 获取到变量中
+ * <listing version="3.0">
+ * var action = parent.$mc_ctrler.getAction();
+ * if (action.attack) {
+ *     action.attack = null;
+ * }
+ * </listing>
+ */
+```
+
+也可以用 Markdown 代码块代替 `<listing>`，不写语言时默认按 AS3 高亮：
+
+````as3
+/**
+ * @example 开启金霸
+ * ```
+ * parent.$mc_ctrler.setSteelBody(true, true);
+ * ```
+ */
+````
+
+`<listing>` 写法和 asdoc 兼容；Markdown 写法更短，但 asdoc 不认识。以前那种代码顶格写、不带星号的旧写法也仍然能识别，运行 `python scripts/tools/tidy-listing.py` 可以把它们统一整理成带星号的写法。
 
 ## 支持的标签
 

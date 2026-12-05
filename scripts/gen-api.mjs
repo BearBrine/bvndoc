@@ -50,8 +50,11 @@ function escapeText(s) {
 /** 把 ASDoc 文本（可能含 <listing>）转成 Markdown */
 function docToMd(text, ctx) {
   if (!text) return ''
-  const parts = text.split(/(<listing[^>]*>[\s\S]*?<\/listing>)/i)
+  const parts = text.split(/(<listing[^>]*>[\s\S]*?<\/listing>|^[ \t]*```[^\n]*\n[\s\S]*?^[ \t]*```[ \t]*$)/im)
   return parts.map((part) => {
+    // Markdown 代码块：原样保留，没写语言时默认 as3
+    const fm = part.match(/^[ \t]*```([^\n]*)\n([\s\S]*?)\n?[ \t]*```[ \t]*$/)
+    if (fm) return `\n\n\`\`\`${fm[1].trim() || 'as3'}\n${fm[2].replace(/\s+$/, '')}\n\`\`\`\n\n`
     const lm = part.match(/^<listing[^>]*>([\s\S]*?)<\/listing>$/i)
     if (lm) {
       let code = lm[1].replace(/^\s*\n/, '').replace(/\s+$/, '')

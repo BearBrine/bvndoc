@@ -33,7 +33,7 @@ package net.play5d.game.bvn.fighter.ctrler
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.shine(0xFFFFFF);
+       * parent.$effect_ctrler.shine(0xFFFFFF);
        * </listing>
        */
       
@@ -49,7 +49,7 @@ parent.$effect_ctrler.shine(0xFFFFFF);
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.shake(5, 5);
+       * parent.$effect_ctrler.shake(5, 5);
        * </listing>
        */
       
@@ -62,7 +62,7 @@ parent.$effect_ctrler.shake(5, 5);
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.startShake(5, 5);
+       * parent.$effect_ctrler.startShake(5, 5);
        * </listing>
        */
       
@@ -72,7 +72,7 @@ parent.$effect_ctrler.startShake(5, 5);
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.endShake();
+       * parent.$effect_ctrler.endShake();
        * </listing>
        */
       
@@ -86,7 +86,7 @@ parent.$effect_ctrler.endShake();
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.shadow(255, 255, 255);
+       * parent.$effect_ctrler.shadow(255, 255, 255);
        * </listing>
        */
       
@@ -96,7 +96,7 @@ parent.$effect_ctrler.shadow(255, 255, 255);
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.endShadow();
+       * parent.$effect_ctrler.endShadow();
        * </listing>
        */
       
@@ -106,7 +106,7 @@ parent.$effect_ctrler.endShadow();
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.dash();
+       * parent.$effect_ctrler.dash();
        * </listing>
        */
       
@@ -122,7 +122,7 @@ parent.$effect_ctrler.dash();
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.bisha(false, "特写名称");
+       * parent.$effect_ctrler.bisha(false, "特写名称");
        * </listing>
        */
       
@@ -132,7 +132,7 @@ parent.$effect_ctrler.bisha(false, "特写名称");
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.endBisha();
+       * parent.$effect_ctrler.endBisha();
        * </listing>
        */
       
@@ -144,7 +144,7 @@ parent.$effect_ctrler.endBisha();
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.startWanKai("特写名称");
+       * parent.$effect_ctrler.startWanKai("特写名称");
        * </listing>
        */
       
@@ -156,7 +156,7 @@ parent.$effect_ctrler.startWanKai("特写名称");
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.endWanKai();
+       * parent.$effect_ctrler.endWanKai();
        * </listing>
        */
       
@@ -166,7 +166,7 @@ parent.$effect_ctrler.endWanKai();
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.walk();
+       * parent.$effect_ctrler.walk();
        * </listing>
        */
       
@@ -176,7 +176,7 @@ parent.$effect_ctrler.walk();
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.jump();
+       * parent.$effect_ctrler.jump();
        * </listing>
        */
       
@@ -186,7 +186,7 @@ parent.$effect_ctrler.jump();
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.jumpAir();
+       * parent.$effect_ctrler.jumpAir();
        * </listing>
        */
       
@@ -196,7 +196,7 @@ parent.$effect_ctrler.jumpAir();
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.touchFloor();
+       * parent.$effect_ctrler.touchFloor();
        * </listing>
        */
       
@@ -215,7 +215,7 @@ parent.$effect_ctrler.touchFloor();
        * 
        * @example
        * <listing version="3.0">
-parent.$effect_ctrler.slowDown(0.5);
+       * parent.$effect_ctrler.slowDown(0.5);
        * </listing>
        */
       

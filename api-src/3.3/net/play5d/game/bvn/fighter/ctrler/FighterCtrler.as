@@ -37,7 +37,7 @@ package net.play5d.game.bvn.fighter.ctrler
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.hp = 1200;
+       * $fighter_ctrler.hp = 1200;
        * </listing>
        */
       
@@ -51,7 +51,7 @@ $fighter_ctrler.hp = 1200;
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.energy = 120;
+       * $fighter_ctrler.energy = 120;
        * </listing>
        */
       
@@ -65,7 +65,7 @@ $fighter_ctrler.energy = 120;
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.speed = 6;
+       * $fighter_ctrler.speed = 6;
        * </listing>
        */
       
@@ -79,7 +79,7 @@ $fighter_ctrler.speed = 6;
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.jumpPower = 15;
+       * $fighter_ctrler.jumpPower = 15;
        * </listing>
        */
       
@@ -93,7 +93,7 @@ $fighter_ctrler.jumpPower = 15;
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.heavy = 3;
+       * $fighter_ctrler.heavy = 3;
        * </listing>
        */
       
@@ -109,7 +109,7 @@ $fighter_ctrler.heavy = 3;
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.defenseType = 1;
+       * $fighter_ctrler.defenseType = 1;
        * </listing>
        */
       
@@ -123,7 +123,7 @@ $fighter_ctrler.defenseType = 1;
        * 
        * @example
        * <listing version="3.0">
-parent.$fighter_ctrler.addHp(10);
+       * parent.$fighter_ctrler.addHp(10);
        * </listing>
        */
       
@@ -135,7 +135,7 @@ parent.$fighter_ctrler.addHp(10);
        * 
        * @example
        * <listing version="3.0">
-parent.$fighter_ctrler.addHpPercent(0.15);
+       * parent.$fighter_ctrler.addHpPercent(0.15);
        * </listing>
        */
       
@@ -147,7 +147,7 @@ parent.$fighter_ctrler.addHpPercent(0.15);
        * 
        * @example
        * <listing version="3.0">
-parent.$fighter_ctrler.loseHp(10);
+       * parent.$fighter_ctrler.loseHp(10);
        * </listing>
        */
       
@@ -159,7 +159,7 @@ parent.$fighter_ctrler.loseHp(10);
        * 
        * @example
        * <listing version="3.0">
-parent.$fighter_ctrler.loseHpPercent(0.15);
+       * parent.$fighter_ctrler.loseHpPercent(0.15);
        * </listing>
        */
       
@@ -169,7 +169,7 @@ parent.$fighter_ctrler.loseHpPercent(0.15);
        * 
        * @example
        * <listing version="3.0">
-var me = parent.$fighter_ctrler.self;
+       * var me = parent.$fighter_ctrler.self;
        * </listing>
        */
       
@@ -179,7 +179,7 @@ var me = parent.$fighter_ctrler.self;
        * 
        * @example
        * <listing version="3.0">
-var enemy = parent.$fighter_ctrler.target;
+       * var enemy = parent.$fighter_ctrler.target;
        * </listing>
        */
       
@@ -193,7 +193,7 @@ var enemy = parent.$fighter_ctrler.target;
        * 
        * @example
        * <listing version="3.0">
-var enemy = parent.$fighter_ctrler.getTargetSP();
+       * var enemy = parent.$fighter_ctrler.getTargetSP();
        * </listing>
        */
       
@@ -209,9 +209,9 @@ var enemy = parent.$fighter_ctrler.getTargetSP();
        * 
        * @example 对手处于被打硬直时追打
        * <listing version="3.0">
-if (parent.$fighter_ctrler.getTargetState() == 21) {
-    parent.$mc_ctrler.gotoAndPlay("追打");
-}
+       * if (parent.$fighter_ctrler.getTargetState() == 21) {
+       *     parent.$mc_ctrler.gotoAndPlay("追打");
+       * }
        * </listing>
        */
       
@@ -224,7 +224,7 @@ if (parent.$fighter_ctrler.getTargetState() == 21) {
        * 
        * @example
        * <listing version="3.0">
-parent.$fighter_ctrler.setTargetVelocity(1, 1);
+       * parent.$fighter_ctrler.setTargetVelocity(1, 1);
        * </listing>
        */
       
@@ -237,7 +237,7 @@ parent.$fighter_ctrler.setTargetVelocity(1, 1);
        * 
        * @example
        * <listing version="3.0">
-parent.$fighter_ctrler.setTargetDamping(0.1, 0.1);
+       * parent.$fighter_ctrler.setTargetDamping(0.1, 0.1);
        * </listing>
        */
       
@@ -254,9 +254,9 @@ parent.$fighter_ctrler.setTargetDamping(0.1, 0.1);
        * 
        * @example
        * <listing version="3.0">
-if (parent.$fighter_ctrler.targetInRange([0, 100], [-50, 50])) {
-    parent.$mc_ctrler.gotoAndPlay("近身");
-}
+       * if (parent.$fighter_ctrler.targetInRange([0, 100], [-50, 50])) {
+       *     parent.$mc_ctrler.gotoAndPlay("近身");
+       * }
        * </listing>
        */
       
@@ -273,9 +273,9 @@ if (parent.$fighter_ctrler.targetInRange([0, 100], [-50, 50])) {
        * 
        * @example
        * <listing version="3.0">
-if (parent.$fighter_ctrler.justHit("k1")) {
-    parent.$mc_ctrler.gotoAndPlay("砍1_HIT");
-}
+       * if (parent.$fighter_ctrler.justHit("k1")) {
+       *     parent.$mc_ctrler.gotoAndPlay("砍1_HIT");
+       * }
        * </listing>
        */
       
@@ -287,7 +287,7 @@ if (parent.$fighter_ctrler.justHit("k1")) {
        * 
        * @example
        * <listing version="3.0">
-var targetMcCtrl = parent.$fighter_ctrler.getTargetSP().getCtrler().getMcCtrl();
+       * var targetMcCtrl = parent.$fighter_ctrler.getTargetSP().getCtrler().getMcCtrl();
        * </listing>
        */
       
@@ -318,7 +318,7 @@ var targetMcCtrl = parent.$fighter_ctrler.getTargetSP().getCtrler().getMcCtrl();
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.defineAction("tk", {power:30, hitType:1, hitx:2, hity:6, hurtTime:300, hurtType:0, isBreakDef:false});
+       * $fighter_ctrler.defineAction("tk", {power:30, hitType:1, hitx:2, hity:6, hurtTime:300, hurtType:0, isBreakDef:false});
        * </listing>
        */
       
@@ -335,7 +335,7 @@ $fighter_ctrler.defineAction("tk", {power:30, hitType:1, hitx:2, hity:6, hurtTim
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.defineBishaFace("XX特写1", bs1face);
+       * $fighter_ctrler.defineBishaFace("XX特写1", bs1face);
        * </listing>
        */
       
@@ -349,7 +349,7 @@ $fighter_ctrler.defineBishaFace("XX特写1", bs1face);
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.defineHurtSound(snd_hurt1, snd_hurt2);
+       * $fighter_ctrler.defineHurtSound(snd_hurt1, snd_hurt2);
        * </listing>
        */
       
@@ -361,7 +361,7 @@ $fighter_ctrler.defineHurtSound(snd_hurt1, snd_hurt2);
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.defineHurtFlySound(snd_hurt3);
+       * $fighter_ctrler.defineHurtFlySound(snd_hurt3);
        * </listing>
        */
       
@@ -373,7 +373,7 @@ $fighter_ctrler.defineHurtFlySound(snd_hurt3);
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.defineDieSound(snd_die);
+       * $fighter_ctrler.defineDieSound(snd_die);
        * </listing>
        */
       
@@ -387,7 +387,7 @@ $fighter_ctrler.defineDieSound(snd_die);
        * 
        * @example
        * <listing version="3.0">
-$fighter_ctrler.initMc(mc);
+       * $fighter_ctrler.initMc(mc);
        * </listing>
        */
       
@@ -411,7 +411,7 @@ $fighter_ctrler.initMc(mc);
        * 
        * @example
        * <listing version="3.0">
-parent.$fighter_ctrler.doWanKai();
+       * parent.$fighter_ctrler.doWanKai();
        * </listing>
        */
       
@@ -421,7 +421,7 @@ parent.$fighter_ctrler.doWanKai();
        * 
        * @example
        * <listing version="3.0">
-parent.$fighter_ctrler.setDirectToTarget();
+       * parent.$fighter_ctrler.setDirectToTarget();
        * </listing>
        */
       
@@ -434,7 +434,7 @@ parent.$fighter_ctrler.setDirectToTarget();
        * 
        * @example
        * <listing version="3.0">
-parent.$fighter_ctrler.moveOnce(50, 0);
+       * parent.$fighter_ctrler.moveOnce(50, 0);
        * </listing>
        */
       
@@ -450,7 +450,7 @@ parent.$fighter_ctrler.moveOnce(50, 0);
        * 
        * @example 瞬移到对手身后
        * <listing version="3.0">
-parent.$fighter_ctrler.moveToTarget(-60, 0, true);
+       * parent.$fighter_ctrler.moveToTarget(-60, 0, true);
        * </listing>
        */
       
@@ -464,7 +464,7 @@ parent.$fighter_ctrler.moveToTarget(-60, 0, true);
        * 
        * @example
        * <listing version="3.0">
-parent.$fighter_ctrler.setCross(true);
+       * parent.$fighter_ctrler.setCross(true);
        * </listing>
        */
       
