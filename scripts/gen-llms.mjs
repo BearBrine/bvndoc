@@ -6,7 +6,16 @@ const root = new URL('../', import.meta.url)
 const read = file => fs.readFileSync(new URL(file, root), 'utf8')
 const { origin, base } = site
 const url = path => new URL(path.replace(/^\//, ''), new URL(base, origin)).href
-const write = (file, parts) => fs.writeFileSync(new URL('docs/public/' + file, root), parts.join('\n\n') + '\n')
+const repo = 'https://github.com/BearBrine/bvndoc'
+const notice = [
+  '> 来源 [BVNDoc](' + repo + ')，非官方社区文档。© 2026 BearBrine 与 BVNDoc 贡献者。',
+  '> 原创 API 说明、制作指南和游戏机制文档采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。原创网站代码、生成工具及原创示例代码采用 [MIT](' + repo + '/blob/main/LICENSE-MIT)。',
+  '> 各部分沿用原许可，复用请保留来源和声明，并注明修改。游戏及存根等第三方内容另见 [NOTICE](' + repo + '/blob/main/NOTICE.md)。',
+].join('\n')
+const write = (file, parts) => {
+  const text = parts.join('\n\n').replace(/^# .+/, title => title + '\n\n' + notice)
+  fs.writeFileSync(new URL('docs/public/' + file, root), text + '\n')
+}
 const index = [
   '# BVNDoc',
   '> BVN 人物制作 AS3 文档。先确认版本和证据等级。不能将原版 3.3 的调用链直接用于竞技改或 ZNB。',

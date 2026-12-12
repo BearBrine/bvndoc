@@ -2,6 +2,10 @@
 
 死神vs火影（BVN）人物制作 AS3 API 文档站，基于 VitePress。以 3.3 为主，预留 3.4–3.7 版本位置。
 
+本项目是非官方社区文档。使用前请参阅[许可与署名](#许可与署名)和[第三方声明](./NOTICE.md)。
+
+## 本地开发
+
 ```bash
 npm install
 npm run dev      # 本地预览 http://localhost:5173
@@ -47,3 +51,18 @@ npm run preview
 | llms-api.txt | 各版本类与接口的签名、注释、示例和存根来源 |
 
 生成物位于 `docs/public/`，构建时复制到 `docs/.vitepress/dist/`。不要直接编辑生成物。更换部署地址时同步更新 `site.config.json` 的 origin 和 base。直接运行 `node scripts/gen-api.mjs` 仅生成 API，不会更新文本合集。
+
+## 许可与署名
+
+© 2026 BearBrine 与 BVNDoc 贡献者。按内容分别授权，同一文件中也可能同时包含代码、文档和第三方内容。
+
+| 原创内容 | 许可 | 复用时应保留的信息 |
+| --- | --- | --- |
+| 网站代码、生成工具、原创示例代码（含文档中的示例） | [MIT](./LICENSE-MIT) | 分发副本或实质性部分时附上版权声明和 MIT 许可声明 |
+| API 注释中的原创说明、制作指南、游戏机制文档 | [CC BY 4.0](./LICENSE-CC-BY-4.0) · [协议说明](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) | 分享时注明作者、原文和许可链接，保留已有声明和修改记录，标明自己的改动 |
+
+文档署名示例（请按实际页面和改动调整）：
+
+> 《游戏刻与更新顺序》，© 2026 BearBrine 与 BVNDoc 贡献者，来自 [BVNDoc 原文](https://bearbrine.github.io/bvndoc/mechanics/update)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本次改动为节选并调整段落顺序。
+
+AI 文本合集沿用各部分的原许可，复用时请保留来源。原版游戏、反编译实现、接口存根中的第三方内容、第三方代码及素材不在上述授权范围内，详见 [NOTICE.md](./NOTICE.md)。
