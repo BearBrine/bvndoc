@@ -1,4 +1,8 @@
 {
   "base": "/bvndoc/",
-  "origin": "https://bearbrine.github.io"
+  "origin": "https://bearbrine.github.io",
+  "workers": {
+    "base": "/",
+    "origin": "https://bvndoc.bearherobrine.workers.dev"
+  }
 }

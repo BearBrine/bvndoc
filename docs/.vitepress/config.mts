@@ -1,6 +1,7 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
 import fs from 'node:fs'
 import path from 'node:path'
+import SITE from '../../scripts/site.mjs'
 
 const GEN = path.resolve(__dirname, 'generated')
 const readJSON = (f: string, d: any) => (fs.existsSync(path.join(GEN, f)) ? JSON.parse(fs.readFileSync(path.join(GEN, f), 'utf8')) : d)
@@ -65,9 +66,6 @@ sidebar['/api/'] = [
     items: ALL_VERSIONS.map((v) => ({ text: `BVN ${v}`, link: `/api/${v}/` })),
   },
 ]
-
-/** 部署路径：GitHub Pages 项目站点是 /仓库名/，自己的域名是 /。在根目录 site.config.json 里改 */
-const SITE = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../site.config.json'), 'utf8'))
 
 export default defineConfig({
   base: SITE.base || '/',

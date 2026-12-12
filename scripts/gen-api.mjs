@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseAS3 } from './as3-parser.mjs'
+import SITE from './site.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = path.join(ROOT, 'api-src')
@@ -15,7 +16,6 @@ const HIDE_TAGS = ['private', 'internal', 'hidden']
 
 // 站点部署路径（例如 GitHub Pages 的 /仓库名/），在 site.config.json 里设置。
 // VitePress 会自动给 Markdown 链接加前缀，但不会处理生成的 <a href>，所以这里自己加。
-const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'))
 const BASE = SITE.base || '/'
 const withSiteBase = (md) => (BASE === '/' ? md : md.replace(/href="\//g, `href="${BASE}`))
 const writePage = (file, md) => fs.writeFileSync(file, withSiteBase(md))

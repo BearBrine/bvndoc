@@ -1,9 +1,10 @@
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import site from './site.mjs'
 
 const root = new URL('../', import.meta.url)
 const read = file => fs.readFileSync(new URL(file, root), 'utf8')
-const { origin, base } = JSON.parse(read('site.config.json'))
+const { origin, base } = site
 const url = path => new URL(path.replace(/^\//, ''), new URL(base, origin)).href
 const write = (file, parts) => fs.writeFileSync(new URL('docs/public/' + file, root), parts.join('\n\n') + '\n')
 const index = [
