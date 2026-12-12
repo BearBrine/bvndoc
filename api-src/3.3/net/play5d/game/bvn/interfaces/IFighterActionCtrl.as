@@ -6,10 +6,19 @@ package net.play5d.game.bvn.interfaces
    {
       
       
+      /**
+       * 安装输入控制器后的初始化入口。FighterMain.setActionCtrl 会调用它。
+       */
       function initlize() : void;
       
+      /**
+       * 在人物操作检查前更新输入。幽步进行中 FighterMcCtrler.render 会提前返回，不能当作全局时钟。
+       */
       function render() : void;
       
+      /**
+       * 动画刻的输入更新回调，与 render 分开调用。
+       */
       function renderAnimate() : void;
       
       function destory() : void;

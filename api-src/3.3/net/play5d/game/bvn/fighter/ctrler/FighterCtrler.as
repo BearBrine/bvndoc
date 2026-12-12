@@ -314,6 +314,9 @@ package net.play5d.game.bvn.fighter.ctrler
       
       public function render() : void {}
       
+      /**
+       * 向已有的动作控制器转交输入控制器。此入口不调用 initlize。
+       */
       public function setActionCtrl(ctrler:IFighterActionCtrl) : void {}
       /**
        * 【常用】定义攻击判定.
@@ -405,8 +408,14 @@ package net.play5d.game.bvn.fighter.ctrler
       
       public function initMc(mc:MovieClip) : void {}
       
+      /**
+       * 读取当前帧攻击框，更新匹配的 HitVO.currentArea 并返回这些对象的引用。无框时返回 null，有框但没有匹配数据时可返回空数组。
+       */
       public function getCurrentHits() : Array {}
       
+      /**
+       * 将当前身体框转换到场景坐标。取不到框时返回 null。
+       */
       public function getBodyArea() : Rectangle {}
       
       public function getHitCheckRect(name:String) : Rectangle {}

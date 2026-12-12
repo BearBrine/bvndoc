@@ -40,6 +40,9 @@ package net.play5d.game.bvn.state
       
       public function getGameSpriteGlobalPosition(sp:IGameSprite, offsetX:Number = 0, offsetY:Number = 0) : Point {}
       
+      /**
+       * 返回场上对象的原始向量，按加入顺序遍历。增删会影响主循环，观察时请勿修改。
+       */
       public function getGameSprites() : Vector.<IGameSprite> {}
       
       public function addGameSprite(sp:IGameSprite) : void {}

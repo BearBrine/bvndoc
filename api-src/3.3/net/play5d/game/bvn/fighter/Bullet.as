@@ -38,6 +38,9 @@ package net.play5d.game.bvn.fighter
       
       public var onRemove:Function;
       
+      /**
+       * 飞行物使用的影片剪辑。可读 mc.name 核对实例名，不能据此唯一识别一次发射。
+       */
       public var mc:MovieClip;
       
       public var hitTimes:int = -1;

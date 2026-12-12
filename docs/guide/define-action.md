@@ -6,6 +6,8 @@ $fighter_ctrler.defineAction(id:String, obj:Object):void
 
 第二个参数会逐个字段写入一个新的 [HitVO](/api/3.3/net.play5d.game.bvn.fighter.models/HitVO)，`id` 用来匹配攻击框的实例名（规则见 [元件实例名约定](./naming)）。同一个 id 再次定义会覆盖前一次。
 
+区分已定义的攻击、当前攻击框和受击记录，见[判定与运行时信息](/mechanics/hits)。
+
 ## 参数
 
 以下字段和默认值来自 3.3 `HitVO.as`。

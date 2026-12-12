@@ -38,6 +38,9 @@ package net.play5d.game.bvn.fighter
       
       public function getOwner() : IGameSprite {}
       
+      /**
+       * 读取主影片剪辑的实例名。多个攻击物可以同名。
+       */
       public function get name() : String {}
       
       public function getCtrler() : FighterAttackerCtrler {}

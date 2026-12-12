@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "gen": "node scripts/gen-api.mjs",
+    "gen": "node scripts/gen-api.mjs && node scripts/gen-llms.mjs",
     "dev": "npm run gen && vitepress dev docs",
     "build": "npm run gen && vitepress build docs",
     "preview": "vitepress preview docs"

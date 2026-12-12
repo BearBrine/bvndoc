@@ -59,6 +59,7 @@ package net.play5d.game.bvn.fighter.ctrler
       
       /**
        * 【常用】获取人物动作对象.
+       * <p>返回当前使用的可变对象。doAction 会调用 clearAction，不能据此枚举全部技能。</p>
        * 
        * <p>经常用于移除单独的纽带，也可以设置人物的一些其它属性，具体参考 FighterAction。</p>
        * 
@@ -112,13 +113,11 @@ package net.play5d.game.bvn.fighter.ctrler
       public function getFighterMc() : FighterMC {}
       
       /**
-       * 获取当前正在执行中的动作名称.
-       * 
-       * <p>用于代表你当前正在执行什么动作（废话</p>
-       * 
-       * <p>一般来说是你人物全动作当前的帧标签，但是使用 gotoAndPlay 之类的跳帧又不会修改这个参数。想确切知道哪些情况会影响该值建议直接去反编译扒拉我也一时半会说不清</p>
-       * 
-       * @return 当前动作名称。
+       * 读取 doAction 保存的动作名。
+       *
+       * <p>优先读取 _doingAirAction，否则读取 _doingAction。idle、doJump、doAirJump 和 doHurt 中有清空路径。gotoAndPlay、gotoAndStop 和 loop 只调用 goFrame。</p>
+       *
+       * @return 记录的动作名，未记录或已清空时为 null。
        * 
        * @example
        * <listing version="3.0">

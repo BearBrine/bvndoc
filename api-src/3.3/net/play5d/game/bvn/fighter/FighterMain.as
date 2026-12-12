@@ -68,10 +68,16 @@ package net.play5d.game.bvn.fighter
       
       public var jumpTimes:int = 2;
       
+      /**
+       * 人物大类状态，取值见 FighterActionState。多个技能可共用同一状态。
+       */
       public var actionState:int = 0;
       
       public var defenseType:int = 0;
       
+      /**
+       * 在自身 hit 回调中记录的攻击。查询自己受到的攻击请用 getLastHurtHitVO。
+       */
       public var lastHitVO:HitVO;
       
       public var hurtHit:HitVO;
@@ -96,8 +102,14 @@ package net.play5d.game.bvn.fighter
       
       public function currentHurtDamage() : int {}
       
+      /**
+       * 读取当前受击列表末项。列表未建立或 clearHurtHits 清空后返回 null。可从结果的 owner 查询来源。
+       */
       public function getLastHurtHitVO() : HitVO {}
       
+      /**
+       * 当前受击列表中只要有一次攻击带 isBreakDef 就返回 true。
+       */
       public function hurtBreakHit() : Boolean {}
       
       public function clearHurtHits() : void {}
@@ -110,8 +122,14 @@ package net.play5d.game.bvn.fighter
       
       public function getTargets() : Vector.<IGameSprite> {}
       
+      /**
+       * 返回 FighterMC 包装对象。人物控制器或动作控制器缺失时返回 null。
+       */
       public function getMC() : FighterMC {}
       
+      /**
+       * 人物控制器存在时转交输入控制器并调用其 initlize。请传入有效实例，人物控制器缺失时不执行。
+       */
       public function setActionCtrl(ctrler:IFighterActionCtrl) : void {}
       
       public function initlize() : void {}
@@ -122,14 +140,23 @@ package net.play5d.game.bvn.fighter
       
       public function jump() : void {}
       
+      /**
+       * 存在爆发攻击且 _explodeHitFrame 小于 8 时只返回该攻击组成的数组，否则委托 FighterCtrler，可能返回 null。
+       */
       override public function getCurrentHits() : Array {}
       
+      /**
+       * 返回场景中的身体矩形。人物控制器或身体框缺失时返回 null。
+       */
       override public function getBodyArea() : Rectangle {}
       
       override public function hit(hitvo:HitVO, target:IGameSprite) : void {}
       
       override public function beHit(hitvo:HitVO, hitRect:Rectangle = null) : void {}
       
+      /**
+       * 能量达到 v 时返回 true。allowOverflow 为 true 且未过载时，即使能量不足也返回 true。
+       */
       public function hasEnergy(v:Number, allowOverflow:Boolean = false) : Boolean {}
       
       public function useEnergy(v:Number) : void {}

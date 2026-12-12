@@ -48,6 +48,16 @@ const guideSidebar: DefaultTheme.SidebarItem[] = [
 ]
 
 const sidebar: DefaultTheme.Sidebar = { '/guide/': guideSidebar }
+sidebar['/mechanics/'] = [{
+  text: '游戏机制',
+  items: [
+    { text: '版本与证据', link: '/mechanics/' },
+    { text: '游戏刻与更新顺序', link: '/mechanics/update' },
+    { text: '动作与时间轴', link: '/mechanics/timeline' },
+    { text: '输入与取消窗口', link: '/mechanics/input' },
+    { text: '判定与运行时信息', link: '/mechanics/hits' },
+  ],
+}]
 for (const v of apiVersions) sidebar[`/api/${v}/`] = readJSON(`sidebar-${v}.json`, [])
 sidebar['/api/'] = [
   {
@@ -75,6 +85,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '指南', link: '/guide/', activeMatch: '/guide/' },
+      { text: '游戏机制', link: '/mechanics/', activeMatch: '/mechanics/' },
       { text: 'API 参考', link: `/api/${DEFAULT_VERSION}/`, activeMatch: '/api/' },
       { text: '全部类与成员', link: `/api/${DEFAULT_VERSION}/all` },
       // 只有一个版本时不显示版本菜单

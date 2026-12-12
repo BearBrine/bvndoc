@@ -17,10 +17,19 @@ package net.play5d.game.bvn.fighter
       
       public function FighterMC() {}
       
+      /**
+       * 最近一次 goFrame 写入的目标名。自然播放跨过标签时不会刷新。
+       */
       public function get currentFrameName() : String {}
       
+      /**
+       * 读取内部 MovieClip.currentFrame，即实际帧号。需先完成影片剪辑初始化。
+       */
       public function getCurrentFrame() : int {}
       
+      /**
+       * 返回 goFrame 以来的动画更新计数。跳帧时归零，主动画停止步进时仍可递增。
+       */
       public function getCurrentFrameCount() : int {}
       
       public function get x() : Number {}
@@ -37,6 +46,9 @@ package net.play5d.game.bvn.fighter
       
       public function getChildByName(name:String) : DisplayObject {}
       
+      /**
+       * 按播放开关推进主时间轴，再更新子元件、身体框和攻击框缓存，并处理计数与延迟跳转。
+       */
       public function renderAnimate() : void {}
       
       public function goFrame(name:String, isPlay:Boolean = true, playFrame:int = 0, goFrameDelay:Object = null) : void {}
@@ -51,6 +63,9 @@ package net.play5d.game.bvn.fighter
       
       public function getCurrentBodyArea() : Rectangle {}
       
+      /**
+       * 按实际帧号读取攻击框缓存。可能返回 null，场景坐标下的攻击数据请查 FighterCtrler.getCurrentHits。
+       */
       public function getCurrentHitArea() : Array {}
       
       public function getCheckHitRect(name:String) : Rectangle {}

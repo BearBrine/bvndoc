@@ -3,6 +3,7 @@ docs/.vitepress/dist/
 docs/.vitepress/cache/
 docs/.vitepress/generated/
 docs/public/api-index-*.json
+docs/public/llms*.txt
 docs/api/3.3/
 references/
 /.vitepress/
